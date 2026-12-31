@@ -1260,25 +1260,33 @@ function saveConsent(analytics, marketing) {
 }
 const existingConsent = loadConsent();
 if (!existingConsent) {
-  openModal(el.privacyModal);
+  el.privacyModal.hidden = false;
 } else {
   el.consentAnalytics.checked = !!existingConsent.analytics;
   el.consentMarketing.checked = !!existingConsent.marketing;
 }
-bindModal(el.privacyModal);
+
+el.privacyModal.querySelectorAll('[data-close-modal]').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    el.privacyModal.hidden = true;
+  });
+});
+
 el.privacyBtn.addEventListener('click', function () {
   const c = loadConsent();
   if (c) {
     el.consentAnalytics.checked = !!c.analytics;
     el.consentMarketing.checked = !!c.marketing;
   }
-  openModal(el.privacyModal);
+  el.privacyModal.hidden = false;
 });
+
 el.privacyRejectBtn.addEventListener('click', function () {
   el.consentAnalytics.checked = false;
   el.consentMarketing.checked = false;
   saveConsent(false, false);
 });
+
 el.privacySaveBtn.addEventListener('click', function () {
   saveConsent(el.consentAnalytics.checked, el.consentMarketing.checked);
 });
