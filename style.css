@@ -656,3 +656,13 @@ body.has-cart-bar .page { padding-bottom: calc(104px + var(--safe-bottom)); }
 .privacy-actions { display: flex; gap: 10px; margin-top: 18px; }
 .privacy-actions .btn-outline { flex: 1; background: transparent; color: #fff; border-color: rgba(255,255,255,0.3); }
 .privacy-actions .btn-primary { flex: 1; }
+
+.privacy-fab {
+  position: fixed;
+  bottom: 14px;
+  left: 14px;
+  z-index: 35;
+  background: rgba(43, 26, 18, 0.85);
+  font-size: 11px;
+  padding: 5px 10px;
+}
