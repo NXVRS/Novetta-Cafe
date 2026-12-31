@@ -1,11 +1,11 @@
-/* ==========================================================================
-   Love Over Coffee - owner dashboard
-   Reuses the customer-site palette. Top tab bar (mobile-first), data tables.
-   JS toggles: [hidden], .tab.is-active, .tab-panel, .status-pill--*,
-   .is-invalid, .is-ok, .is-error, .is-loading, switch input:checked,
-   .toast--success/error
-   ========================================================================== */
-
+/*
+  Content-Security-Policy: frame-ancestors 'none'
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  Strict-Transport-Security: max-age=31536000
+*/
 :root {
   --espresso: #2b1a12;
   --brown: #5b3a29;
