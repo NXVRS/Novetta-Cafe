@@ -657,17 +657,22 @@ body.has-cart-bar .page { padding-bottom: calc(104px + var(--safe-bottom)); }
 .privacy-actions .btn-outline { flex: 1; background: transparent; color: #fff; border-color: rgba(255,255,255,0.3); }
 .privacy-actions .btn-primary { flex: 1; }
 
-.privacy-fab {
-  position: fixed;
-  bottom: 14px;
-  left: 14px;
-  z-index: 35;
-  background: rgba(43, 26, 18, 0.85);
-  font-size: 11px;
-  padding: 5px 10px;
+/* ---------- Topbar buttons (About us + Privacy) ---------- */
+.topbar__btns {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
 }
 
-/* Privacy Preferences Modal Fix */
+.topbar__btns .pill-btn {
+  padding: 4px 10px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+/* ---------- Privacy Preferences Modal (Clean Center Fix) ---------- */
 #privacyModal[hidden] {
   display: none !important;
 }
@@ -680,19 +685,29 @@ body.has-cart-bar .page { padding-bottom: calc(104px + var(--safe-bottom)); }
   align-items: center;
   justify-content: center;
   padding: 16px;
+}
+
+#privacyModal .modal__backdrop {
+  position: absolute;
+  inset: 0;
   background: rgba(20, 12, 8, 0.72);
   backdrop-filter: blur(4px);
 }
 
-#privacyModal .modal-card,
-#privacyModal > div {
+#privacyModal .privacy-sheet {
+  position: relative;
   width: 100%;
   max-width: 420px;
-  background: #fffaf5;
-  color: #2b1a12;
+  max-height: 90vh;
+  overflow-y: auto;
   border-radius: 16px;
   padding: 20px;
   box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
-  max-height: 90vh;
-  overflow-y: auto;
+}
+
+@media (max-width: 360px) {
+  .topbar__btns .pill-btn {
+    padding: 3px 8px;
+    font-size: 10.5px;
+  }
 }
