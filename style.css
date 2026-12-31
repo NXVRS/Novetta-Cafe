@@ -666,3 +666,33 @@ body.has-cart-bar .page { padding-bottom: calc(104px + var(--safe-bottom)); }
   font-size: 11px;
   padding: 5px 10px;
 }
+
+/* Privacy Preferences Modal Fix */
+#privacyModal[hidden] {
+  display: none !important;
+}
+
+#privacyModal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(20, 12, 8, 0.72);
+  backdrop-filter: blur(4px);
+}
+
+#privacyModal .modal-card,
+#privacyModal > div {
+  width: 100%;
+  max-width: 420px;
+  background: #fffaf5;
+  color: #2b1a12;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+  max-height: 90vh;
+  overflow-y: auto;
+}
